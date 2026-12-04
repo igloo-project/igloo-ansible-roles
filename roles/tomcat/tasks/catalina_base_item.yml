@@ -62,16 +62,18 @@
     # copy missing conf/ files by using catalina_home as source
     - name: "tomcat · catalina_base · init file {{ _catalina_base_path }}"
       copy:
-        dest: "{{ _catalina_base_path }}/{{ item.item.path | relpath(tomcat_dest) }}"
+        dest: "{{ target_path }}"
         src: "{{ tomcat_dest }}/{{ item.item.path | relpath(tomcat_dest) }}"
         remote_src: true
         owner: "{{ _catalina_base_user }}"
         group: "{{ _catalina_base_group }}"
         mode: u=rw,g=rw,o=r
       with_items: "{{ catalina_base_files.results }}"
+      vars:
+        target_path: "{{ _catalina_base_path }}/{{ item.item.path | relpath(tomcat_dest) }}"
       loop_control:
         label: "{{ item.item.path | relpath(tomcat_dest) }}"
-      when: not item.stat.exists and not item.invocation.module_args.path | basename == 'logging.properties'
+      when: not item.stat.exists and not target_path | basename == 'logging.properties'
 
     # tomcat needs at least the global web.xml
     - name: tomcat · catalina_base · copy web.xml

@@ -9,6 +9,10 @@ powo.utils (https://github.com/powo-roles/powo.utils) is required.
 
 ## 2026-12-04
 
+`item.invocation` is removed in loop as it triggers an error
+
+## 2026-12-04
+
 If `playbook_httpd_conf_robots_txt` is not empty, Apache HTTPD configuration includes `X-Robots-Tag: noindex, nofollow` header.
 
 You can opt-out header setup with `playbook_httpd_conf_robots_headers_disabled: true`.
