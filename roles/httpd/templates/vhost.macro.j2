@@ -57,6 +57,9 @@
 {% if vhost_item['hstsEnable'] | default('') %}
     Header always set Strict-Transport-Security "max-age={{ vhost_item['hstsMaxAge'] }}; includeSubDomains; preload"
 {% endif %}
+{% if vhost_item['robots_txt'] | default('') and not vhost_item['robots_headers_disabled'] %}
+    Header always set X-Robots-Tag "noindex, nofollow"
+{% endif %}
 
 {{ macro_ssl(vhost_item=vhost_item, macro_files=macro_files) }}
 {% if vhost_item['logsJsonEnable'] | default(false) %}

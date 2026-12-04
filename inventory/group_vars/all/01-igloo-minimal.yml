@@ -40,6 +40,9 @@ playbook_httpd_conf_hsts_enable: false
 # playbook_httpd_conf_robots_txt: |
 #   User-Agent: *
 #   Disallow: /
+# If robots.txt is not empty and you do NOT want X-Robots-Tag automatic headers, switch to true
+# If robots.txt is empty, no automatic header is applied
+# playbook_httpd_conf_robots_headers_disabled: false
 
 ## override by command line (-e playbook_war=...) or in inventory to target
 ## an arbitrary file

@@ -125,6 +125,7 @@
       httpd_conf_proxypass_ttl: "{{ playbook_httpd_conf_proxypass_ttl | default('300') }}"
       httpd_conf_proxypass_extra: "{{ playbook_httpd_conf_proxypass_extra | default('') }}"
       httpd_conf_robots_txt: "{{ playbook_httpd_conf_robots_txt }}"
+      httpd_conf_robots_headers_disabled: "{{ playbook_httpd_conf_robots_headers_disabled }}"
       httpd_conf_error_override: "{{ playbook_httpd_conf_error_override }}"
       httpd_conf_hsts_enable: "{{ playbook_httpd_conf_hsts_enable }}"
       httpd_conf_hsts_max_age: "{{ playbook_httpd_conf_hsts_max_age }}"

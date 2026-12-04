@@ -46,6 +46,7 @@ _httpd_custom_vhosts: "{{ httpd_custom_vhosts | default([]) }}"
 #sslCertificateChainFile: _ssl_chain,
 #sslCaCertificateFile: _ssl_cacertificate,
 #robots_txt: _httpd_conf_robots_txt,
+#robots_headers_disabled: _httpd_conf_robots_headers_disabled,
 #error_override: _httpd_conf_error_override
 
 # this path is used to override API-type endpoints settings
@@ -60,6 +61,7 @@ _httpd_conf_https_locations: "{{ httpd_conf_https_locations | default('') }}"
 _httpd_conf_http_locations: "{{ httpd_conf_http_locations | default('') }}"
 # Use a custom robots.txt
 _httpd_conf_robots_txt: "{{ httpd_conf_robots_txt | default('') }}"
+_httpd_conf_robots_headers_disabled: "{{ httpd_conf_robots_headers_disabled | default(false) }}"
 _httpd_conf_error_override: "{{ httpd_conf_error_override | default(true) }}"
 
 _httpd_conf_proxypass_timeout: "{{ httpd_conf_proxypass_timeout | default('3000') }}"

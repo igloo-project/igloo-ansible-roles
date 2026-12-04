@@ -65,6 +65,7 @@ playbook_httpd_servers_aliases: []
 playbook_httpd_source_context_name: "{{ playbook_context_name }}"
 # no robots.txt by default
 playbook_httpd_conf_robots_txt: ''
+playbook_httpd_conf_robots_headers_disabled: false
 # error override enabled by default
 playbook_httpd_conf_error_override: true
 
