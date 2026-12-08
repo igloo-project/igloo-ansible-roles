@@ -60,6 +60,11 @@
 
 {{ macro_ssl(vhost_item=vhost_item, macro_files=macro_files) }}
 {% if vhost_item['logsJsonEnable'] | default(false) %}
+    RequestHeader set X-Request-Id "%{UNIQUE_ID}e"
+    SetEnvIf Cookie "(^|;\s*)JSESSIONID=([^;]+)" SESSION_ID=$2
+    RequestHeader unset X-Session-Hash
+    RequestHeader set X-Session-Hash "expr=%{sha1:%{env:SESSION_ID}}" env=SESSION_ID
+
     # Define the JSON Log Format
     LogFormat "{ \
       \"time\": \"{{ '%{%Y-%m-%dT%H:%M:%S%z}t' }}\", \
@@ -75,7 +80,9 @@
       \"user_agent\": \"%{User-Agent}i\", \
       \"response_time_microseconds\": \"%D\", \
       \"forwarded_for\": \"%{X-Forwarded-For}i\", \
-      \"request\": \"%r\" \
+      \"request\": \"%r\", \
+      \"request_id\": \"%{UNIQUE_ID}e\", \
+      \"session_hash\": \"%{X-Session-Hash}i\" \
     }" json
 
     CustomLog /data/log/web/{{ vhost_item['appName'] }}-ssl-access-json.log json

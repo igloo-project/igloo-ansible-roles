@@ -121,7 +121,7 @@ _distro_httpd_user:
   RedHat: apache
   Debian: www-data
 
-_httpd_module_links: "{{ _httpd_module_links_default + _httpd_module_links_extra }}"
+_httpd_module_links: "{{ _httpd_module_links_default + (_httpd_module_links_logs_json if _httpd_logs_json_enable | bool else []) + _httpd_module_links_extra }}"
 _httpd_module_links_default :
   - /etc/apache2/mods-available/rewrite.load
   - /etc/apache2/mods-available/proxy.conf
@@ -133,6 +133,10 @@ _httpd_module_links_default :
   - /etc/apache2/mods-available/ssl.load
   # not used in default config, but useful
   - /etc/apache2/mods-available/headers.load 
+
+_httpd_module_links_logs_json:
+  - /etc/apache2/mods-available/setenvif.load
+  - /etc/apache2/mods-available/unique_id.load
 
 _httpd_module_links_extra : "{{ httpd_module_links_extra | default([]) }}"
 
